@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CircuitSathi – Your Electronics Learning Companion</title>
+  <meta
+    name="description"
+    content="Interactive electronics learning platform for Electronics Engineering students: 4-band resistor colour code calculator, Ohm's law calculator, series and parallel resistance calculators, formulas, and quiz."
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation Bar -->
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="CircuitSathi Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+            <rect width="40" height="40" rx="10" fill="url(#logoGrad)" />
+            <path d="M7 20H12L14.5 14L18.5 26L22.5 14L26 26L28.5 20H33" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="7" cy="20" r="2.2" fill="#38bdf8" />
+            <circle cx="33" cy="20" r="2.2" fill="#4ade80" />
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0ea5e9" />
+                <stop offset="1" stop-color="#1d4ed8" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Circuit<span class="accent-blue">Sathi</span></strong>
+          <small>Electronics Companion</small>
+        </span>
+      </a>
+
+      <button
+        class="mobile-menu-btn"
+        id="mobileMenuBtn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#resistor" class="nav-link">Resistor</a>
+        <a href="#ohms-law" class="nav-link">Ohm's Law</a>
+        <a href="#series-parallel" class="nav-link">Series &amp; Parallel</a>
+        <a href="#ac-circuits" class="nav-link">AC / RLC Lab</a>
+        <a href="#quiz" class="nav-link">Quiz</a>
+        <a href="#formulas" class="nav-link">Formulas</a>
+        <a href="#help" class="nav-link">Help</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO / HOME SECTION ================= -->
+    <section class="hero-section" id="home">
+      <div class="circuit-bg-overlay" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-text reveal">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            Interactive Electronics Engineering Platform
+          </div>
+          <h1>Learn Electronics the <span class="gradient-text">Smart Way</span></h1>
+          <p class="hero-subtitle">
+            Welcome to <strong>CircuitSathi</strong> — your beginner-friendly electronics learning companion.
+            Master resistor colour codes, Ohm's law, series/parallel resistors, and AC <strong>R, L, C, RC, LC &amp; RLC</strong> circuits through live calculators,
+            phasor diagrams, step-by-step solutions, and practice quizzes.
+          </p>
+          <div class="hero-actions">
+            <a href="#ac-circuits" class="btn btn-primary btn-lg">Open AC / RLC Lab</a>
+            <a href="#resistor" class="btn btn-outline-light btn-lg">Explore All Tools</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <span class="stat-value">5</span>
+              <span class="stat-label">Interactive Tools</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-value">10</span>
+              <span class="stat-label">Quiz Questions</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Offline &amp; Free</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-value" id="heroBestScore">0/10</span>
+              <span class="stat-label">Your Best Score</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="hero-board-card">
+            <div class="board-header">
+              <span class="board-led green"></span>
+              <span class="board-led blue"></span>
+              <span class="board-led amber"></span>
+              <span class="board-title">CS-LAB // LIVE PREVIEW</span>
+            </div>
+            <svg viewBox="0 0 420 260" class="hero-pcb-svg">
+              <!-- PCB grid & decorative traces -->
+              <g stroke="rgba(56,189,248,0.22)" stroke-width="2" fill="none">
+                <path d="M20 60 H90 L110 40 H200" />
+                <path d="M400 200 H320 L295 225 H180" />
+                <path d="M30 210 H100 L125 185 H155" />
+                <path d="M265 45 H340 L365 70 H400" />
+              </g>
+              <g fill="#0ea5e9">
+                <circle cx="20" cy="60" r="4" />
+                <circle cx="200" cy="40" r="4" />
+                <circle cx="400" cy="200" r="4" />
+                <circle cx="30" cy="210" r="4" />
+                <circle cx="400" cy="70" r="4" />
+              </g>
+              <!-- Main Resistor illustration -->
+              <line x1="65" y1="125" x2="355" y2="125" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round" />
+              <rect x="118" y="88" width="184" height="74" rx="28" fill="#e8cfa0" stroke="#b9965d" stroke-width="3" />
+              <!-- Resistor Bands (4.7 kΩ ±5% -> Yellow, Violet, Red, Gold) -->
+              <rect x="148" y="89" width="18" height="72" fill="#facc15" />
+              <rect x="180" y="89" width="18" height="72" fill="#7c3aed" />
+              <rect x="212" y="89" width="18" height="72" fill="#dc2626" />
+              <rect x="256" y="89" width="18" height="72" fill="#d4af37" />
+              <!-- Gloss reflection -->
+              <rect x="128" y="96" width="164" height="12" rx="6" fill="rgba(255,255,255,0.32)" />
+              <!-- Floating info tags -->
+              <g>
+                <rect x="128" y="180" width="164" height="38" rx="10" fill="rgba(15,23,42,0.9)" stroke="#38bdf8" stroke-width="1.5" />
+                <text x="210" y="204" text-anchor="middle" fill="#4ade80" font-size="16" font-weight="700" font-family="Consolas, monospace">4.7 kΩ ±5%</text>
+              </g>
+              <text x="210" y="68" text-anchor="middle" fill="#bae6fd" font-size="13" font-weight="600" font-family="Segoe UI, sans-serif">V = I × R   •   P = V × I</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Four Main Feature Cards -->
+      <div class="container features-strip">
+        <a href="#resistor" class="feature-card">
+          <div class="feature-icon icon-blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12h4l2-5 3 10 3-10 2 5h6" />
+            </svg>
+          </div>
+          <h3>Resistor Colour Code Calculator</h3>
+          <p>Decode 4-band resistors visually with live colour bands, ohms/kΩ/MΩ conversion, and tolerance ranges.</p>
+          <span class="card-cta">Open Tool &rarr;</span>
+        </a>
+
+        <a href="#ohms-law" class="feature-card">
+          <div class="feature-icon icon-cyan" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+          </div>
+          <h3>Ohm's Law Calculator</h3>
+          <p>Enter any two of Voltage, Current, or Resistance to find the third value, power, formula, and live circuit.</p>
+          <span class="card-cta">Open Tool &rarr;</span>
+        </a>
+
+        <a href="#series-parallel" class="feature-card">
+          <div class="feature-icon icon-indigo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="7" height="5" rx="1" />
+              <rect x="14" y="5" width="7" height="5" rx="1" />
+              <rect x="8.5" y="15" width="7" height="5" rx="1" />
+              <path d="M10 7.5h4M6.5 10v7.5h2M17.5 10v7.5h-2" />
+            </svg>
+          </div>
+          <h3>Series &amp; Parallel Calculator</h3>
+          <p>Combine multiple resistors in series or parallel with dynamic circuit diagrams and clear math steps.</p>
+          <span class="card-cta">Open Tool &rarr;</span>
+        </a>
+
+        <a href="#ac-circuits" class="feature-card feature-card-featured">
+          <div class="feature-icon icon-amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0" />
+            </svg>
+          </div>
+          <h3>AC / RLC Circuit Lab</h3>
+          <p>Analyze C, L, LC, RC &amp; RLC circuits: find I, Z, X<sub>C</sub>, X<sub>L</sub>, phase φ, resonance f₀, power &amp; phasors.</p>
+          <span class="card-cta">Open AC Lab &rarr;</span>
+        </a>
+
+        <a href="#quiz" class="feature-card">
+          <div class="feature-icon icon-green" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <h3>Electronics Quiz</h3>
+          <p>Test your fundamentals with 10 interactive MCQs, instant explanations, and saved LocalStorage best score.</p>
+          <span class="card-cta">Start Quiz &rarr;</span>
+        </a>
+      </div>
+
+      <!-- Why CircuitSathi Is Useful -->
+      <div class="container why-section">
+        <div class="section-heading-light">
+          <span class="section-tag">Why Choose CircuitSathi?</span>
+          <h2>Built Specifically for Beginner Electronics Students</h2>
+          <p>Skip confusing raw formulas. Every tool explains <em>how</em> and <em>why</em> the answer is calculated.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-num">01</div>
+            <h3>Visual Circuit Diagrams</h3>
+            <p>See resistor bands update in real time and inspect clean SVG schematics that match textbook and lab conventions.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-num">02</div>
+            <h3>Step-by-Step Solutions</h3>
+            <p>Every calculation reveals the formula, SI unit conversions, value substitution, and final rounded result.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-num">03</div>
+            <h3>Instant Validation &amp; Hints</h3>
+            <p>Friendly error alerts catch missing inputs, zero-division errors, or negative resistance before mistakes happen.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-num">04</div>
+            <h3>Progress You Can Track</h3>
+            <p>Practice with the 10-question quiz anytime. Your best score is stored securely in your browser using LocalStorage.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESISTOR COLOUR CODE CALCULATOR ================= -->
+    <section class="content-section section-slate" id="resistor">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag dark-tag">Tool 01 • IEC 60062 Standard</span>
+          <h2>4-Band Resistor Colour Code Calculator</h2>
+          <p>Select the colour of each band on your resistor to decode its exact resistance value, unit conversions, and tolerance range.</p>
+        </div>
+
+        <div class="tool-card">
+          <!-- Interactive SVG Resistor Preview -->
+          <div class="resistor-visual-box">
+            <svg viewBox="0 0 680 180" class="resistor-svg" id="resistorSvg" role="img" aria-label="Interactive 4-band resistor preview">
+              <!-- Metallic Axial Leads -->
+              <line x1="30" y1="88" x2="650" y2="88" stroke="#94a3b8" stroke-width="10" stroke-linecap="round" />
+              <line x1="30" y1="85" x2="650" y2="85" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round" />
+
+              <!-- Resistor Ceramic Body (Dog-bone shape) -->
+              <path
+                d="M170 46 Q170 38 190 38 L220 38 Q232 38 242 46 L438 46 Q448 38 460 38 L490 38 Q510 38 510 46 L510 130 Q510 138 490 138 L460 138 Q448 138 438 130 L242 130 Q232 138 220 138 L190 138 Q170 138 170 130 Z"
+                fill="url(#resistorBodyGrad)"
+                stroke="#b58d50"
+                stroke-width="2.5"
+              />
+
+              <!-- 4 Colour Bands -->
+              <rect id="svgBand1" x="210" y="39" width="24" height="98" rx="2" fill="#cbd5e1" stroke="rgba(15,23,42,0.22)" stroke-width="1" />
+              <rect id="svgBand2" x="268" y="47" width="24" height="82" rx="2" fill="#cbd5e1" stroke="rgba(15,23,42,0.22)" stroke-width="1" />
+              <rect id="svgBand3" x="326" y="47" width="24" height="82" rx="2" fill="#cbd5e1" stroke="rgba(15,23,42,0.22)" stroke-width="1" />
+              <rect id="svgBand4" x="436" y="39" width="24" height="98" rx="2" fill="#cbd5e1" stroke="rgba(15,23,42,0.22)" stroke-width="1" />
+
+              <!-- Top Specular Highlight for 3D look -->
+              <rect x="190" y="49" width="300" height="14" rx="7" fill="rgba(255,255,255,0.28)" pointer-events="none" />
+
+              <!-- Bottom Pointer Labels -->
+              <g font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#cbd5e1" text-anchor="middle">
+                <line x1="222" y1="138" x2="222" y2="152" stroke="#38bdf8" stroke-width="1.5" />
+                <text x="222" y="168" id="svgBand1Label">Band 1</text>
+
+                <line x1="280" y1="130" x2="280" y2="152" stroke="#38bdf8" stroke-width="1.5" />
+                <text x="280" y="168" id="svgBand2Label">Band 2</text>
+
+                <line x1="338" y1="130" x2="338" y2="152" stroke="#38bdf8" stroke-width="1.5" />
+                <text x="338" y="168" id="svgBand3Label">Multiplier</text>
+
+                <line x1="448" y1="138" x2="448" y2="152" stroke="#4ade80" stroke-width="1.5" />
+                <text x="448" y="168" id="svgBand4Label">Tolerance</text>
+              </g>
+
+              <defs>
+                <linearGradient id="resistorBodyGrad" x1="0" y1="38" x2="0" y2="138" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f3dfb7" />
+                  <stop offset="45%" stop-color="#e5c68f" />
+                  <stop offset="100%" stop-color="#c69c5b" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- Preset Values -->
+          <div class="preset-bar">
+            <span class="preset-label">Quick Presets:</span>
+            <button type="button" class="btn-chip" data-resistor-preset="red,red,brown,gold">220 Ω (LED)</button>
+            <button type="button" class="btn-chip" data-resistor-preset="brown,black,red,gold">1 kΩ</button>
+            <button type="button" class="btn-chip" data-resistor-preset="yellow,violet,red,gold">4.7 kΩ</button>
+            <button type="button" class="btn-chip" data-resistor-preset="brown,black,orange,gold">10 kΩ</button>
+            <button type="button" class="btn-chip" data-resistor-preset="brown,black,green,brown">1 MΩ ±1%</button>
+          </div>
+
+          <!-- Band Dropdown Controls -->
+          <div class="form-grid-4">
+            <div class="form-group">
+              <label for="band1Select">
+                Band 1 <span class="label-hint">(1st Digit)</span>
+              </label>
+              <div class="select-with-swatch">
+                <span class="color-swatch" id="swatchBand1" aria-hidden="true"></span>
+                <select id="band1Select" class="form-control">
+                  <option value="">-- Select Band 1 --</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="band2Select">
+                Band 2 <span class="label-hint">(2nd Digit)</span>
+              </label>
+              <div class="select-with-swatch">
+                <span class="color-swatch" id="swatchBand2" aria-hidden="true"></span>
+                <select id="band2Select" class="form-control">
+                  <option value="">-- Select Band 2 --</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="band3Select">
+                Band 3 <span class="label-hint">(Multiplier)</span>
+              </label>
+              <div class="select-with-swatch">
+                <span class="color-swatch" id="swatchBand3" aria-hidden="true"></span>
+                <select id="band3Select" class="form-control">
+                  <option value="">-- Select Multiplier --</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="band4Select">
+                Band 4 <span class="label-hint">(Tolerance)</span>
+              </label>
+              <div class="select-with-swatch">
+                <span class="color-swatch" id="swatchBand4" aria-hidden="true"></span>
+                <select id="band4Select" class="form-control">
+                  <option value="">-- Select Tolerance --</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="calcResistorBtn">Calculate Resistance</button>
+            <button type="button" class="btn btn-secondary" id="resetResistorBtn">Reset</button>
+          </div>
+
+          <!-- Validation Message -->
+          <div class="alert-box error hidden" id="resistorError" role="alert"></div>
+
+          <!-- Resistor Results -->
+          <div class="result-panel hidden" id="resistorResult">
+            <div class="result-header-row">
+              <span class="status-badge success">Calculated Successfully</span>
+              <span class="result-code-chip" id="resistorBandSummary">Yellow - Violet - Red - Gold</span>
+            </div>
+
+            <div class="result-grid-4">
+              <div class="metric-box primary-metric">
+                <span class="metric-label">Ohms (Ω)</span>
+                <strong class="metric-value" id="resOhms">—</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Kilo-ohms (kΩ)</span>
+                <strong class="metric-value" id="resKiloOhms">—</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Mega-ohms (MΩ)</span>
+                <strong class="metric-value" id="resMegaOhms">—</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Tolerance</span>
+                <strong class="metric-value" id="resTolerance">—</strong>
+              </div>
+            </div>
+
+            <div class="range-bar-box">
+              <div class="range-item">
+                <span>Minimum Value</span>
+                <strong id="resMinValue">—</strong>
+              </div>
+              <div class="range-item center">
+                <span>Nominal Value</span>
+                <strong id="resNominalValue">—</strong>
+              </div>
+              <div class="range-item">
+                <span>Maximum Value</span>
+                <strong id="resMaxValue">—</strong>
+              </div>
+            </div>
+
+            <div class="steps-box">
+              <h4>Step-by-Step Calculation</h4>
+              <ol id="resistorSteps" class="steps-list"></ol>
+            </div>
+          </div>
+
+          <div class="info-callout">
+            <strong>Beginner Tip:</strong> Always hold the resistor with the <em>tolerance band</em> (usually Gold or Silver) on the <strong>right side</strong>. Read the remaining three bands from left to right.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OHM'S LAW CALCULATOR ================= -->
+    <section class="content-section section-light" id="ohms-law">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag dark-tag">Tool 02 • Fundamental Law</span>
+          <h2>Ohm's Law Calculator</h2>
+          <p>Enter <strong>any two</strong> values among Voltage (V), Current (I), and Resistance (R) — leave the third field blank to solve it automatically, along with Power (P).</p>
+        </div>
+
+        <div class="tool-card">
+          <div class="preset-bar">
+            <span class="preset-label">Try an Example:</span>
+            <button type="button" class="btn-chip" data-ohm-preset="v=5,vUnit=V,i=20,iUnit=mA">LED Limit (5V, 20mA)</button>
+            <button type="button" class="btn-chip" data-ohm-preset="i=10,iUnit=mA,r=1,rUnit=kOhm">Find V (10mA, 1kΩ)</button>
+            <button type="button" class="btn-chip" data-ohm-preset="v=12,vUnit=V,r=470,rUnit=Ohm">Find I (12V, 470Ω)</button>
+          </div>
+
+          <div class="ohm-layout">
+            <div class="ohm-inputs-col">
+              <div class="form-group">
+                <label for="ohmVoltage">Voltage (V) <span class="label-hint">Potential Difference</span></label>
+                <div class="input-unit-group">
+                  <input type="number" step="any" id="ohmVoltage" class="form-control" placeholder="e.g., 12" />
+                  <select id="ohmVoltageUnit" class="unit-select" aria-label="Voltage unit">
+                    <option value="V" selected>V</option>
+                    <option value="mV">mV</option>
+                    <option value="kV">kV</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="ohmCurrent">Current (I) <span class="label-hint">Flow of Charge</span></label>
+                <div class="input-unit-group">
+                  <input type="number" step="any" id="ohmCurrent" class="form-control" placeholder="e.g., 0.02 or 20 mA" />
+                  <select id="ohmCurrentUnit" class="unit-select" aria-label="Current unit">
+                    <option value="A" selected>A</option>
+                    <option value="mA">mA</option>
+                    <option value="uA">µA</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="ohmResistance">Resistance (R) <span class="label-hint">Opposition to Current</span></label>
+                <div class="input-unit-group">
+                  <input type="number" step="any" id="ohmResistance" class="form-control" placeholder="e.g., 470" />
+                  <select id="ohmResistanceUnit" class="unit-select" aria-label="Resistance unit">
+                    <option value="Ohm" selected>Ω</option>
+                    <option value="kOhm">kΩ</option>
+                    <option value="MOhm">MΩ</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="calcOhmBtn">Calculate Missing Value</button>
+                <button type="button" class="btn btn-secondary" id="resetOhmBtn">Clear</button>
+              </div>
+
+              <div class="alert-box error hidden" id="ohmError" role="alert"></div>
+            </div>
+
+            <!-- Live Interactive Circuit Diagram -->
+            <div class="diagram-panel">
+              <div class="diagram-title">Live Simple Circuit Diagram</div>
+              <svg viewBox="0 0 400 250" class="circuit-svg" id="ohmCircuitSvg" role="img" aria-label="Simple Ohm's law closed-loop circuit diagram">
+                <!-- Circuit Loop Wires -->
+                <path d="M85 65 H315 V195 H85 V144 M85 108 V65" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round" />
+
+                <!-- Animated Current Flow Dots (visible after calculation) -->
+                <path id="ohmCurrentPath" d="M85 65 H315 V195 H85 Z" fill="none" stroke="none" />
+                <g id="ohmFlowDots" class="hidden">
+                  <circle r="4.5" fill="#0ea5e9">
+                    <animateMotion dur="3.5s" repeatCount="indefinite" path="M85,65 L315,65 L315,195 L85,195 Z" />
+                  </circle>
+                  <circle r="4.5" fill="#0ea5e9">
+                    <animateMotion dur="3.5s" begin="-1.16s" repeatCount="indefinite" path="M85,65 L315,65 L315,195 L85,195 Z" />
+                  </circle>
+                  <circle r="4.5" fill="#0ea5e9">
+                    <animateMotion dur="3.5s" begin="-2.33s" repeatCount="indefinite" path="M85,65 L315,65 L315,195 L85,195 Z" />
+                  </circle>
+                </g>
+
+                <!-- Battery / DC Voltage Source (Left) -->
+                <line x1="65" y1="108" x2="105" y2="108" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+                <line x1="74" y1="120" x2="96" y2="120" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+                <line x1="65" y1="132" x2="105" y2="132" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+                <line x1="74" y1="144" x2="96" y2="144" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+                <text x="58" y="102" font-size="14" font-weight="700" fill="#dc2626">+</text>
+                <text x="59" y="158" font-size="16" font-weight="700" fill="#2563eb">−</text>
+                <rect x="12" y="113" width="46" height="28" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" />
+                <text x="35" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a" id="svgOhmV">V = ?</text>
+
+                <!-- Current Arrow (Top) -->
+                <polygon points="205,65 193,58 193,72" fill="#0ea5e9" />
+                <rect x="150" y="25" width="100" height="26" rx="6" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="1.2" />
+                <text x="200" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1" id="svgOhmI">I = ?</text>
+
+                <!-- Zigzag Resistor (Right) -->
+                <rect x="303" y="88" width="24" height="82" fill="#f8fafc" />
+                <polyline
+                  points="315,86 315,96 303,103 327,114 303,125 327,136 303,147 327,158 315,165 315,174"
+                  fill="none"
+                  stroke="#0f172a"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
+                <rect x="334" y="114" width="60" height="28" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2" />
+                <text x="364" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#166534" id="svgOhmR">R = ?</text>
+
+                <!-- Power Readout (Bottom) -->
+                <rect x="135" y="208" width="130" height="26" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" />
+                <text x="200" y="225" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" id="svgOhmP">Power P = ?</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Ohm's Law Result Box -->
+          <div class="result-panel hidden" id="ohmResult">
+            <div class="result-header-row">
+              <span class="status-badge success" id="ohmSolvedBadge">Solved</span>
+              <span class="formula-pill" id="ohmFormulaPill">V = I × R</span>
+            </div>
+
+            <div class="result-grid-4">
+              <div class="metric-box" id="cardOhmV">
+                <span class="metric-label">Voltage (V)</span>
+                <strong class="metric-value" id="resOhmV">—</strong>
+              </div>
+              <div class="metric-box" id="cardOhmI">
+                <span class="metric-label">Current (I)</span>
+                <strong class="metric-value" id="resOhmI">—</strong>
+              </div>
+              <div class="metric-box" id="cardOhmR">
+                <span class="metric-label">Resistance (R)</span>
+                <strong class="metric-value" id="resOhmR">—</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Power (P = V × I)</span>
+                <strong class="metric-value" id="resOhmP">—</strong>
+              </div>
+            </div>
+
+            <div class="steps-box">
+              <h4>Formula &amp; Substitution</h4>
+              <ol id="ohmSteps" class="steps-list"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERIES & PARALLEL RESISTANCE CALCULATOR ================= -->
+    <section class="content-section section-slate" id="series-parallel">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag dark-tag">Tool 03 • Resistor Networks</span>
+          <h2>Series &amp; Parallel Resistance Calculators</h2>
+          <p>Add multiple resistors (2 to 10) in either configuration to calculate total equivalent resistance, view step-by-step math, and generate a live schematic diagram.</p>
+        </div>
+
+        <div class="sp-grid">
+          <!-- SERIES CALCULATOR CARD -->
+          <div class="tool-card sp-card">
+            <div class="sp-card-header">
+              <div>
+                <span class="sp-pill series-pill">Series Circuit</span>
+                <h3>Series Resistance Calculator</h3>
+                <p class="sp-desc">Same current flows through every resistor. Total resistance adds up: <code>Rₜ = R₁ + R₂ + … + Rₙ</code></p>
+              </div>
+            </div>
+
+            <div class="preset-bar compact">
+              <button type="button" class="btn-chip" id="seriesExampleBtn">Load Example (100Ω, 220Ω, 330Ω)</button>
+            </div>
+
+            <div class="resistor-list" id="seriesList"></div>
+
+            <div class="btn-row wrap">
+              <button type="button" class="btn btn-outline-primary btn-sm" id="addSeriesBtn">+ Add Resistor</button>
+              <button type="button" class="btn btn-primary btn-sm" id="calcSeriesBtn">Calculate Series Rₜ</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetSeriesBtn">Reset</button>
+            </div>
+
+            <div class="alert-box error hidden" id="seriesError" role="alert"></div>
+
+            <div class="diagram-panel compact-diagram">
+              <div class="diagram-title">Series Circuit Diagram</div>
+              <div class="svg-scroll-container" id="seriesSvgContainer"></div>
+            </div>
+
+            <div class="result-panel hidden" id="seriesResult">
+              <div class="result-header-row">
+                <span class="status-badge success">Series Result</span>
+                <span class="formula-pill">Rₜ = Σ Rᵢ</span>
+              </div>
+              <div class="result-grid-3">
+                <div class="metric-box primary-metric">
+                  <span class="metric-label">Ohms (Ω)</span>
+                  <strong class="metric-value" id="seriesOhms">—</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Kilo-ohms (kΩ)</span>
+                  <strong class="metric-value" id="seriesKiloOhms">—</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Mega-ohms (MΩ)</span>
+                  <strong class="metric-value" id="seriesMegaOhms">—</strong>
+                </div>
+              </div>
+              <div class="steps-box">
+                <h4>Calculation Steps</h4>
+                <ol id="seriesSteps" class="steps-list"></ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- PARALLEL CALCULATOR CARD -->
+          <div class="tool-card sp-card">
+            <div class="sp-card-header">
+              <div>
+                <span class="sp-pill parallel-pill">Parallel Circuit</span>
+                <h3>Parallel Resistance Calculator</h3>
+                <p class="sp-desc">Same voltage across every branch. Equivalent resistance uses reciprocals: <code>1/Rₑq = 1/R₁ + 1/R₂ + …</code></p>
+              </div>
+            </div>
+
+            <div class="preset-bar compact">
+              <button type="button" class="btn-chip" id="parallelExampleBtn">Load Example (100Ω, 200Ω, 200Ω)</button>
+            </div>
+
+            <div class="resistor-list" id="parallelList"></div>
+
+            <div class="btn-row wrap">
+              <button type="button" class="btn btn-outline-primary btn-sm" id="addParallelBtn">+ Add Resistor</button>
+              <button type="button" class="btn btn-primary btn-sm" id="calcParallelBtn">Calculate Parallel Rₑq</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetParallelBtn">Reset</button>
+            </div>
+
+            <div class="alert-box error hidden" id="parallelError" role="alert"></div>
+
+            <div class="diagram-panel compact-diagram">
+              <div class="diagram-title">Parallel Circuit Diagram</div>
+              <div class="svg-scroll-container" id="parallelSvgContainer"></div>
+            </div>
+
+            <div class="result-panel hidden" id="parallelResult">
+              <div class="result-header-row">
+                <span class="status-badge success">Parallel Result</span>
+                <span class="formula-pill">1/Rₑq = Σ (1/Rᵢ)</span>
+              </div>
+              <div class="result-grid-3">
+                <div class="metric-box primary-metric">
+                  <span class="metric-label">Ohms (Ω)</span>
+                  <strong class="metric-value" id="parallelOhms">—</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Kilo-ohms (kΩ)</span>
+                  <strong class="metric-value" id="parallelKiloOhms">—</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Mega-ohms (MΩ)</span>
+                  <strong class="metric-value" id="parallelMegaOhms">—</strong>
+                </div>
+              </div>
+              <div class="sanity-note" id="parallelSanityNote"></div>
+              <div class="steps-box">
+                <h4>Calculation Steps</h4>
+                <ol id="parallelSteps" class="steps-list"></ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AC REACTIVE & RLC CIRCUIT LAB ================= -->
+    <section class="content-section section-light" id="ac-circuits">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag dark-tag">Tool 04 • Reactive &amp; AC Circuits</span>
+          <h2>Capacitor, Inductor &amp; RLC Circuit Analyzer</h2>
+          <p>Select any circuit type (<strong>C</strong>, <strong>L</strong>, <strong>LC</strong>, <strong>RC</strong>, or <strong>RLC</strong>) in Series or Parallel to calculate current, reactance, impedance, phase angle, resonance, power, component voltages, and live phasor diagrams.</p>
+        </div>
+
+        <div class="tool-card ac-lab-card">
+          <!-- Circuit Type Selector Tabs -->
+          <div class="ac-type-tabs" role="tablist" aria-label="Select AC circuit type">
+            <button type="button" class="ac-tab active" role="tab" aria-selected="true" data-ac-type="C">
+              <strong>C</strong>
+              <span>Capacitor</span>
+            </button>
+            <button type="button" class="ac-tab" role="tab" aria-selected="false" data-ac-type="L">
+              <strong>L</strong>
+              <span>Inductor</span>
+            </button>
+            <button type="button" class="ac-tab" role="tab" aria-selected="false" data-ac-type="LC">
+              <strong>L + C</strong>
+              <span>LC Tank</span>
+            </button>
+            <button type="button" class="ac-tab" role="tab" aria-selected="false" data-ac-type="RC">
+              <strong>R + C</strong>
+              <span>RC Circuit</span>
+            </button>
+            <button type="button" class="ac-tab" role="tab" aria-selected="false" data-ac-type="RLC">
+              <strong>R + L + C</strong>
+              <span>RLC Circuit</span>
+            </button>
+          </div>
+
+          <!-- Series / Parallel Topology Toggle (shown for LC, RC, RLC) -->
+          <div class="ac-config-bar">
+            <div class="ac-topology-wrap hidden" id="acTopologyWrap">
+              <span class="preset-label">Connection:</span>
+              <div class="segmented-toggle" role="group" aria-label="Circuit topology">
+                <button type="button" class="seg-btn active" data-ac-topology="series">Series</button>
+                <button type="button" class="seg-btn" data-ac-topology="parallel">Parallel</button>
+              </div>
+            </div>
+
+            <div class="preset-bar compact ac-preset-inline">
+              <span class="preset-label">Quick Preset:</span>
+              <button type="button" class="btn-chip" id="acPresetBtn">Load Typical Example</button>
+              <button type="button" class="btn-chip" id="acResonancePresetBtn">Tune to Resonance</button>
+            </div>
+          </div>
+
+          <!-- Main Two-Column Workspace -->
+          <div class="ac-layout">
+            <!-- Left: Inputs -->
+            <div class="ac-inputs-col">
+              <h3 class="ac-sub-title" id="acCircuitHeading">Pure Capacitor (C) AC Circuit</h3>
+              <p class="ac-sub-desc" id="acCircuitDesc">Enter AC RMS source voltage, frequency, and capacitance to find X<sub>C</sub>, current, phase angle, power, and stored energy.</p>
+
+              <div class="ac-form-grid">
+                <div class="form-group">
+                  <label for="acVoltage">Source Voltage (V<sub>rms</sub>)</label>
+                  <div class="input-unit-group">
+                    <input type="number" step="any" min="0" id="acVoltage" class="form-control" placeholder="e.g., 12" />
+                    <select id="acVoltageUnit" class="unit-select" aria-label="AC voltage unit">
+                      <option value="mV">mV</option>
+                      <option value="V" selected>V</option>
+                      <option value="kV">kV</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="acFrequency">Frequency (f)</label>
+                  <div class="input-unit-group">
+                    <input type="number" step="any" min="0" id="acFrequency" class="form-control" placeholder="e.g., 50" />
+                    <select id="acFrequencyUnit" class="unit-select" aria-label="Frequency unit">
+                      <option value="Hz" selected>Hz</option>
+                      <option value="kHz">kHz</option>
+                      <option value="MHz">MHz</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group hidden" id="acResGroup">
+                  <label for="acResistance">Resistance (R)</label>
+                  <div class="input-unit-group">
+                    <input type="number" step="any" min="0" id="acResistance" class="form-control" placeholder="e.g., 100" />
+                    <select id="acResistanceUnit" class="unit-select" aria-label="AC resistance unit">
+                      <option value="Ohm" selected>Ω</option>
+                      <option value="kOhm">kΩ</option>
+                      <option value="MOhm">MΩ</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group hidden" id="acIndGroup">
+                  <label for="acInductance">Inductance (L)</label>
+                  <div class="input-unit-group">
+                    <input type="number" step="any" min="0" id="acInductance" class="form-control" placeholder="e.g., 100" />
+                    <select id="acInductanceUnit" class="unit-select" aria-label="Inductance unit">
+                      <option value="uH">µH</option>
+                      <option value="mH" selected>mH</option>
+                      <option value="H">H</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group" id="acCapGroup">
+                  <label for="acCapacitance">Capacitance (C)</label>
+                  <div class="input-unit-group">
+                    <input type="number" step="any" min="0" id="acCapacitance" class="form-control" placeholder="e.g., 10" />
+                    <select id="acCapacitanceUnit" class="unit-select" aria-label="Capacitance unit">
+                      <option value="pF">pF</option>
+                      <option value="nF">nF</option>
+                      <option value="uF" selected>µF</option>
+                      <option value="mF">mF</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="btn-row wrap">
+                <button type="button" class="btn btn-primary" id="calcAcBtn">Analyze Circuit</button>
+                <button type="button" class="btn btn-secondary" id="resetAcBtn">Reset</button>
+              </div>
+
+              <div class="alert-box error hidden" id="acError" role="alert"></div>
+            </div>
+
+            <!-- Right: Dynamic Schematic & Phasor Diagram -->
+            <div class="ac-diagrams-col">
+              <div class="diagram-panel compact-diagram ac-diagram-box">
+                <div class="diagram-title" id="acSchematicTitle">AC Circuit Schematic</div>
+                <div class="svg-scroll-container" id="acSchematicContainer"></div>
+              </div>
+
+              <div class="diagram-panel compact-diagram ac-phasor-box">
+                <div class="diagram-title">Voltage–Current Phasor Diagram</div>
+                <div class="svg-scroll-container" id="acPhasorContainer"></div>
+                <p class="phasor-legend" id="acPhasorCaption">Current (I) is the reference along 0°; Voltage (V) sits at angle φ.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- AC Analysis Results -->
+          <div class="result-panel hidden" id="acResult">
+            <div class="result-header-row">
+              <span class="status-badge success" id="acNatureBadge">Capacitive Circuit</span>
+              <span class="formula-pill" id="acPhaseSummary">I leads V by 90°</span>
+            </div>
+
+            <div class="alert-box warning hidden" id="acResonanceNotice" role="status"></div>
+
+            <!-- Key Primary Metrics -->
+            <div class="result-grid-4 ac-metrics-grid" id="acPrimaryMetrics"></div>
+
+            <!-- Secondary Detailed Electrical Terms -->
+            <div class="ac-extra-section">
+              <h4>Additional Electrical Terms</h4>
+              <div class="ac-detail-grid" id="acDetailMetrics"></div>
+            </div>
+
+            <!-- Step-by-Step Breakdown -->
+            <div class="steps-box">
+              <h4>Step-by-Step Calculation</h4>
+              <ol id="acSteps" class="steps-list"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ELECTRONICS QUIZ SECTION ================= -->
+    <section class="content-section section-slate" id="quiz">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag dark-tag">Tool 05 • Test Your Knowledge</span>
+          <h2>Electronics Fundamentals Quiz</h2>
+          <p>Challenge yourself with 10 beginner-friendly questions covering basic electrical quantities, resistors, Ohm's law, series circuits, and parallel circuits.</p>
+        </div>
+
+        <div class="tool-card quiz-card">
+          <!-- Quiz Header Meta Bar -->
+          <div class="quiz-topbar">
+            <div class="quiz-meta-item">
+              <span class="quiz-meta-label">Progress</span>
+              <strong id="quizCounter">Question 1 of 10</strong>
+            </div>
+            <div class="quiz-meta-item">
+              <span class="quiz-meta-label">Current Score</span>
+              <strong id="quizLiveScore">0 / 10</strong>
+            </div>
+            <div class="quiz-meta-item best-score-pill">
+              <span class="quiz-meta-label">Best Score (Saved)</span>
+              <strong id="quizBestScore">0 / 10</strong>
+            </div>
+          </div>
+
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" id="quizProgressTrack">
+            <div class="progress-fill" id="quizProgressFill" style="width: 10%"></div>
+          </div>
+
+          <!-- Active Question View -->
+          <div id="quizQuestionView">
+            <div class="quiz-topic-badge" id="quizTopicBadge">Basic Electrical Quantities</div>
+            <h3 class="quiz-question-text" id="quizQuestionText">Loading question…</h3>
+
+            <div class="quiz-options" id="quizOptionsContainer" role="radiogroup" aria-label="Answer choices"></div>
+
+            <div class="quiz-feedback hidden" id="quizFeedback" role="status" aria-live="polite"></div>
+
+            <div class="quiz-nav-row">
+              <button type="button" class="btn btn-secondary" id="quizPrevBtn" disabled>&larr; Previous</button>
+              <button type="button" class="btn btn-primary" id="quizNextBtn">Next Question &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Final Results View -->
+          <div id="quizSummaryView" class="quiz-summary hidden">
+            <div class="score-circle" id="quizScoreCircle">
+              <span id="finalScoreNum">0/10</span>
+              <small id="finalScorePercent">0%</small>
+            </div>
+            <h3 id="quizResultTitle">Great Effort!</h3>
+            <p id="quizResultMessage">Keep practicing to master electronics fundamentals.</p>
+            <p class="best-score-note hidden" id="newBestBanner">New Best Score Saved in LocalStorage!</p>
+
+            <div class="btn-row center-row">
+              <button type="button" class="btn btn-primary" id="restartQuizBtn">Restart Quiz</button>
+              <button type="button" class="btn btn-secondary" id="clearBestScoreBtn">Reset Best Score</button>
+            </div>
+
+            <div class="quiz-review-box">
+              <h4>Answer Review</h4>
+              <div id="quizReviewList" class="quiz-review-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FORMULA REFERENCE SECTION ================= -->
+    <section class="content-section section-light" id="formulas">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag dark-tag">Study Guide</span>
+          <h2>Electronics Formula Reference</h2>
+          <p>Quick beginner cheat sheet of essential equations, SI units, the Ohm's Law triangle, and standard resistor colour values.</p>
+        </div>
+
+        <div class="formula-grid">
+          <!-- Ohm's Law Triangle Card -->
+          <div class="ref-card triangle-card">
+            <h3>Ohm's Law Triangle</h3>
+            <p>Cover the quantity you want to find to see the exact formula.</p>
+            <svg viewBox="0 0 240 200" class="ohm-triangle-svg" role="img" aria-label="Ohm's Law Triangle showing V on top, I on bottom left, R on bottom right">
+              <polygon points="120,16 20,180 220,180" fill="#eff6ff" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round" />
+              <line x1="65" y1="106" x2="175" y2="106" stroke="#1d4ed8" stroke-width="3" />
+              <line x1="120" y1="106" x2="120" y2="180" stroke="#1d4ed8" stroke-width="3" />
+              <text x="120" y="84" text-anchor="middle" font-size="34" font-weight="800" fill="#0f172a">V</text>
+              <text x="84" y="156" text-anchor="middle" font-size="30" font-weight="800" fill="#0284c7">I</text>
+              <text x="156" y="156" text-anchor="middle" font-size="30" font-weight="800" fill="#16a34a">R</text>
+              <text x="120" y="154" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">×</text>
+            </svg>
+            <div class="mini-formula-list">
+              <span><code>V = I × R</code></span>
+              <span><code>I = V ÷ R</code></span>
+              <span><code>R = V ÷ I</code></span>
+            </div>
+          </div>
+
+          <div class="ref-card">
+            <h3>Electrical Power</h3>
+            <ul class="formula-list">
+              <li><code>P = V × I</code> <span>(Watts)</span></li>
+              <li><code>P = I² × R</code> <span>(Using I &amp; R)</span></li>
+              <li><code>P = V² ÷ R</code> <span>(Using V &amp; R)</span></li>
+            </ul>
+            <p class="ref-note"><strong>Meaning:</strong> Power (W) measures how fast electrical energy is converted into heat, light, or motion.</p>
+          </div>
+
+          <div class="ref-card">
+            <h3>Series &amp; Parallel Laws</h3>
+            <ul class="formula-list">
+              <li><strong>Series R:</strong> <code>Rₜ = R₁ + R₂ + … + Rₙ</code></li>
+              <li><strong>Series I:</strong> <code>Iₜ = I₁ = I₂ = … = Iₙ</code></li>
+              <li><strong>Series V:</strong> <code>Vₜ = V₁ + V₂ + … + Vₙ</code></li>
+              <li><strong>Parallel R:</strong> <code>1/Rₑq = 1/R₁ + 1/R₂ + …</code></li>
+              <li><strong>Two in Parallel:</strong> <code>Rₑq = (R₁ × R₂) ÷ (R₁ + R₂)</code></li>
+              <li><strong>Parallel V:</strong> <code>Vₜ = V₁ = V₂ = … = Vₙ</code></li>
+            </ul>
+          </div>
+
+          <div class="ref-card">
+            <h3>SI Units &amp; Prefixes</h3>
+            <ul class="formula-list">
+              <li><strong>Voltage (V):</strong> Volt — <code>1 kV = 1000 V</code></li>
+              <li><strong>Current (I):</strong> Ampere — <code>1 A = 1000 mA</code></li>
+              <li><strong>Resistance (R):</strong> Ohm (Ω) — <code>1 kΩ = 1000 Ω</code></li>
+              <li><strong>Capacitance (C):</strong> Farad (F) — <code>1 µF = 10⁻⁶ F</code></li>
+              <li><strong>Inductance (L):</strong> Henry (H) — <code>1 mH = 10⁻³ H</code></li>
+              <li><strong>Power (P / S / Q):</strong> W / VA / VAR</li>
+            </ul>
+          </div>
+
+          <div class="ref-card">
+            <h3>Reactance (X<sub>C</sub> &amp; X<sub>L</sub>)</h3>
+            <ul class="formula-list">
+              <li><strong>Angular Freq:</strong> <code>ω = 2πf</code> <span>(rad/s)</span></li>
+              <li><strong>Capacitive:</strong> <code>X<sub>C</sub> = 1 ÷ (2πfC)</code></li>
+              <li><strong>Inductive:</strong> <code>X<sub>L</sub> = 2πfL</code></li>
+              <li><strong>RC Time Const:</strong> <code>τ = R × C</code></li>
+              <li><strong>RC Cutoff:</strong> <code>f<sub>c</sub> = 1 ÷ (2πRC)</code></li>
+            </ul>
+          </div>
+
+          <div class="ref-card">
+            <h3>AC Impedance (Z)</h3>
+            <ul class="formula-list">
+              <li><strong>Series RC:</strong> <code>Z = √(R² + X<sub>C</sub>²)</code></li>
+              <li><strong>Series LC:</strong> <code>Z = |X<sub>L</sub> − X<sub>C</sub>|</code></li>
+              <li><strong>Series RLC:</strong> <code>Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²)</code></li>
+              <li><strong>Parallel RLC:</strong> <code>Y = √(1/R² + (1/X<sub>C</sub> − 1/X<sub>L</sub>)²)</code></li>
+              <li><strong>AC Ohm's Law:</strong> <code>I = V ÷ Z</code></li>
+            </ul>
+          </div>
+
+          <div class="ref-card">
+            <h3>Resonance &amp; AC Power</h3>
+            <ul class="formula-list">
+              <li><strong>Resonance:</strong> <code>f₀ = 1 ÷ (2π√LC)</code></li>
+              <li><strong>Series Q-Factor:</strong> <code>Q = (1/R)√(L/C)</code></li>
+              <li><strong>Power Factor:</strong> <code>cos φ = P ÷ S</code></li>
+              <li><strong>Real Power:</strong> <code>P = V × I × cos φ</code></li>
+              <li><strong>Reactive Power:</strong> <code>Q = V × I × sin φ</code></li>
+            </ul>
+          </div>
+
+          <div class="ref-card">
+            <h3>Energy &amp; Peak Values</h3>
+            <ul class="formula-list">
+              <li><strong>Peak Voltage:</strong> <code>V<sub>p</sub> = V<sub>rms</sub> × √2</code></li>
+              <li><strong>Peak Current:</strong> <code>I<sub>p</sub> = I<sub>rms</sub> × √2</code></li>
+              <li><strong>Capacitor Energy:</strong> <code>E<sub>C</sub> = ½ C V<sub>p</sub>²</code></li>
+              <li><strong>Inductor Energy:</strong> <code>E<sub>L</sub> = ½ L I<sub>p</sub>²</code></li>
+              <li><strong>Bandwidth:</strong> <code>BW = f₀ ÷ Q</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Resistor Colour Reference Table -->
+        <div class="tool-card table-card">
+          <h3 class="table-title">Resistor Colour Code Reference Chart (4-Band)</h3>
+          <div class="table-responsive">
+            <table class="colour-ref-table">
+              <thead>
+                <tr>
+                  <th>Colour</th>
+                  <th>Band 1 &amp; 2 (Digit)</th>
+                  <th>Band 3 (Multiplier)</th>
+                  <th>Band 4 (Tolerance)</th>
+                </tr>
+              </thead>
+              <tbody id="colourRefTableBody"></tbody>
+            </table>
+          </div>
+          <p class="mnemonic-note">
+            <strong>Easy Memory Trick:</strong> <em>"<strong>B</strong>ad <strong>B</strong>eer <strong>R</strong>ots <strong>O</strong>ur <strong>Y</strong>oung <strong>G</strong>uts <strong>B</strong>ut <strong>V</strong>odka <strong>G</strong>oes <strong>W</strong>ell"</em>
+            (Black 0, Brown 1, Red 2, Orange 3, Yellow 4, Green 5, Blue 6, Violet 7, Grey 8, White 9).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HELP & INSTRUCTIONS SECTION ================= -->
+    <section class="content-section section-slate" id="help">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag dark-tag">User Guide</span>
+          <h2>Help &amp; Instructions</h2>
+          <p>Follow these quick guides to get the most out of every CircuitSathi module.</p>
+        </div>
+
+        <div class="help-grid">
+          <div class="help-card">
+            <h3>1. Using the Resistor Calculator</h3>
+            <ol>
+              <li>Hold the physical resistor with the Gold/Silver tolerance band on the right.</li>
+              <li>Choose the colours for Band 1, Band 2, Multiplier, and Tolerance from the dropdowns.</li>
+              <li>Click <strong>Calculate Resistance</strong> (or use a Quick Preset) to inspect Ω, kΩ, MΩ, and the tolerance range.</li>
+            </ol>
+          </div>
+          <div class="help-card">
+            <h3>2. Using the Ohm's Law Calculator</h3>
+            <ol>
+              <li>Enter <strong>exactly two</strong> known values (e.g., Voltage and Current).</li>
+              <li>Leave the unknown field completely empty.</li>
+              <li>Choose matching units (e.g., <code>mA</code>, <code>kΩ</code>), then click <strong>Calculate Missing Value</strong>.</li>
+            </ol>
+          </div>
+          <div class="help-card">
+            <h3>3. Using Series &amp; Parallel Calculators</h3>
+            <ol>
+              <li>Use <strong>+ Add Resistor</strong> to include up to 10 resistors (or click <strong>×</strong> to remove a branch).</li>
+              <li>Enter positive numeric values and select the unit (<code>Ω</code>, <code>kΩ</code>, or <code>MΩ</code>).</li>
+              <li>Click <strong>Calculate</strong> to update the total resistance, step-by-step math, and SVG circuit diagram.</li>
+            </ol>
+          </div>
+          <div class="help-card">
+            <h3>4. Using the AC / RLC Circuit Lab</h3>
+            <ol>
+              <li>Pick a circuit type (<strong>C</strong>, <strong>L</strong>, <strong>L+C</strong>, <strong>R+C</strong>, or <strong>R+L+C</strong>) and choose <strong>Series</strong> or <strong>Parallel</strong>.</li>
+              <li>Enter RMS voltage, frequency, and component values (or click <strong>Tune to Resonance</strong> for LC/RLC).</li>
+              <li>Click <strong>Analyze Circuit</strong> to inspect current, impedance, phase φ, power, component voltages, schematic, and phasor diagram.</li>
+            </ol>
+          </div>
+          <div class="help-card">
+            <h3>5. Taking the Electronics Quiz</h3>
+            <ol>
+              <li>Select one answer per question to receive instant feedback and a short explanation.</li>
+              <li>Use <strong>Previous</strong> and <strong>Next</strong> to review questions at any time.</li>
+              <li>Finish all 10 questions to see your grade and save your best score automatically in LocalStorage.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT THE PROJECT SECTION ================= -->
+    <section class="content-section section-navy" id="about">
+      <div class="container">
+        <div class="about-card">
+          <div class="about-text">
+            <span class="section-tag">About This Project</span>
+            <h2>CircuitSathi – Your Electronics Learning Companion</h2>
+            <p>
+              <strong>CircuitSathi</strong> ("Sathi" means <em>companion</em> or <em>friend</em>) is an educational
+              web application designed for first-year and second-year Electronics Engineering students. It transforms
+              foundational textbook concepts into interactive visual tools that reinforce intuition before students
+              build real circuits on a breadboard.
+            </p>
+            <p>
+              Built using pure <strong>HTML5, CSS3, Vanilla JavaScript, SVG graphics, and LocalStorage</strong> — with
+              zero paid APIs or heavy frameworks — CircuitSathi loads fast, works offline in any modern browser, and is
+              ideal for college demonstrations, lab prep, and self-study.
+            </p>
+          </div>
+          <div class="about-specs">
+            <h3>Project Overview</h3>
+            <ul>
+              <li><span>Domain</span> <strong>Electronics Engineering (ECE)</strong></li>
+              <li><span>Target Users</span> <strong>Beginners &amp; Engineering Students</strong></li>
+              <li><span>Frontend Stack</span> <strong>HTML5, CSS3, Vanilla JS</strong></li>
+              <li><span>Diagrams</span> <strong>Dynamic Inline SVG</strong></li>
+              <li><span>Persistence</span> <strong>Browser LocalStorage</strong></li>
+              <li><span>Offline Ready</span> <strong>Yes (Zero External APIs)</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>Circuit<span class="accent-blue">Sathi</span></strong>
+        <p>Your Electronics Learning Companion — making circuit fundamentals visual, interactive, and beginner-friendly.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#resistor">Resistor Calculator</a>
+        <a href="#ohms-law">Ohm's Law</a>
+        <a href="#series-parallel">Series &amp; Parallel</a>
+      </div>
+      <div class="footer-links">
+        <h4>Learning Tools</h4>
+        <a href="#ac-circuits">AC / RLC Lab</a>
+        <a href="#quiz">Electronics Quiz</a>
+        <a href="#formulas">Formula Reference</a>
+        <a href="#help">Help &amp; Instructions</a>
+        <a href="#about">About Project</a>
+      </div>
+      <div class="footer-info">
+        <h4>Student Project Info</h4>
+        <p>Academic Mini-Project • Department of Electronics Engineering</p>
+        <p class="footer-copy">&copy; 2026 CircuitSathi. Built for learning &amp; demonstration.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
